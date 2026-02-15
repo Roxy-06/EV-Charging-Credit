@@ -14,6 +14,11 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stdin as input, stdout as output } from 'node:process';
+import { createRequire } from 'node:module';
+
+// Make crypto globally available for wallet SDK
+const require = createRequire(import.meta.url);
+globalThis.crypto ??= require('crypto').webcrypto;
 import * as Rx from 'rxjs';
 import { WebSocket } from 'ws';
 import pino from 'pino';
