@@ -1,4 +1,4 @@
-# Midnight Starter Template
+<img width="1919" height="1199" alt="image" src="https://github.com/user-attachments/assets/2be550b1-c430-41b3-80b4-895a89306e46" /># Midnight Starter Template
 
 - A starter template for building on Midnight Network with React frontend and smart contract integration.
 - **[Live Demo → counter.nebula.builders](https://counter.nebula.builders)**
@@ -103,3 +103,6 @@ npm run dev:frontend
 ---
 
 <div align="center"><p>Built with ❤️ by <a href="https://eddalabs.io">Edda Labs</a></p></div>
+Frontend Currently looks like : 
+<img width="1919" height="949" alt="Screenshot 2026-02-15 180214" src="https://github.com/user-attachments/assets/fc380405-8937-4f3b-a2d2-5b898fde30f7" />
+<img width="1919" height="1199" alt="Screenshot 2026-02-15 180129" src="https://github.com/user-attachments/assets/57993e89-0fe3-4b25-9d0e-a0c40281601f" />
