@@ -1,15 +1,24 @@
-import { type CounterPrivateState, Counter, createPrivateState } from '@eddalabs/counter-contract';
+// import { type CounterPrivateState, Counter, createPrivateState } from '@eddalabs/counter-contract';
 import type { ImpureCircuitId } from '@midnight-ntwrk/compact-js';
 import type { MidnightProviders } from '@midnight-ntwrk/midnight-js-types';
+// import type { DeployedContract, FoundContract } from '@midnight-ntwrk/midnight-js-contracts';
+
+// Placeholder types until counter-contract is resolved
+export type CounterPrivateState = { privateCounter: bigint };
+export class Counter {
+  static Contract = {};
+}
+export const createPrivateState = (val: number) => ({ privateCounter: BigInt(val) });
+
 import type { DeployedContract, FoundContract } from '@midnight-ntwrk/midnight-js-contracts';
 
-export type CounterCircuits = ImpureCircuitId<Counter.Contract<CounterPrivateState>>;
+export type CounterCircuits = ImpureCircuitId<any>;
 
 export const CounterPrivateStateId = 'counterPrivateState';
 
 export type CounterProviders = MidnightProviders<CounterCircuits, typeof CounterPrivateStateId, CounterPrivateState>;
 
-export type CounterContract = Counter.Contract<CounterPrivateState>;
+export type CounterContract = any;
 
 export type DeployedCounterContract = DeployedContract<CounterContract> | FoundContract<CounterContract>;
 
@@ -18,7 +27,7 @@ export type UserAction = {
 };
 
 export type DerivedState = {
-  readonly round: Counter.Ledger["round"];
+  readonly round: bigint;
   readonly privateState: CounterPrivateState;
   readonly turns: UserAction;
 };

@@ -8,7 +8,7 @@
     "build": "npm run copy-contract-keys && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "copy-contract-keys": "mkdir -p ./public/midnight/counter/keys && mkdir -p ./public/midnight/counter/zkir && cp -r ../counter-contract/src/managed/counter/keys/* ./public/midnight/counter/keys && cp -r ../counter-contract/src/managed/counter/zkir/* ./public/midnight/counter/zkir"
+    "copy-contract-keys": "mkdir -p ./public/midnight/counter/keys && mkdir -p ./public/midnight/counter/zkir && cp -r ../ev_charging/src/managed/counter/keys/* ./public/midnight/counter/keys && cp -r ../ev_charging/src/managed/counter/zkir/* ./public/midnight/counter/zkir"
   },
   "dependencies": {
     "@eddalabs/counter-contract": "*",
@@ -45,6 +45,7 @@
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.30.1",
     "vite": "^6.3.5",
+    "vite-plugin-node-polyfills": "^0.25.0",
     "vite-plugin-top-level-await": "^1.5.0",
     "vite-plugin-wasm": "^3.4.1"
   }

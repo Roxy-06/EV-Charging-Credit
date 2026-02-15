@@ -18,6 +18,13 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
             Home
           </Link>
           <Link
+            to="/ev-charging"
+            className="font-semibold transition hover:opacity-80"
+            activeProps={{ className: 'underline' }}
+          >
+            EV Charging
+          </Link>
+          <Link
             to="/counter"
             className="font-semibold transition hover:opacity-80"
             activeProps={{ className: 'underline' }}

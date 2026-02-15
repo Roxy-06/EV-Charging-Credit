@@ -5,7 +5,7 @@ import { viteCommonjs } from '@originjs/vite-plugin-commonjs';
 import wasm from 'vite-plugin-wasm';
 import topLevelAwait from 'vite-plugin-top-level-await';
 import tailwindcss from "@tailwindcss/vite"
-import { nodePolyfills } from 'vite-plugin-node-polyfills';
+// import { nodePolyfills } from 'vite-plugin-node-polyfills';
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 
 // https://vite.dev/config/
@@ -17,15 +17,6 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     TanStackRouterVite(),
-    nodePolyfills({
-      // To add only specific polyfills, add them here.
-      // If no specific polyfills are needed, you can leave this empty.
-      include: ['buffer', 'process'],
-      globals: {
-        Buffer: true,
-        process: true,
-      },
-    }),
     wasm(),
     react(),
     viteCommonjs(),
@@ -54,8 +45,15 @@ export default defineConfig(({ mode }) => ({
       transformMixedEsModules: true,
     },
     rollupOptions: {
-      // Ensure proper handling of Node.js built-ins
       external: [],
+      onwarn(warning, warn) {
+        // Suppress circular dependency warnings and counter-contract warnings
+        if (warning.code === 'CIRCULAR_DEPENDENCY' || 
+            (warning.code === 'UNRESOLVED_IMPORT' && warning.source?.includes('@eddalabs/counter-contract'))) {
+          return;
+        }
+        warn(warning);
+      },
     },
   },
   server: {

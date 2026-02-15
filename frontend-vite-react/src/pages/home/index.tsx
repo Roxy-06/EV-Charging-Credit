@@ -1,11 +1,17 @@
 import { useNavigate } from '@tanstack/react-router';
-import { Wallet, PlusCircle } from 'lucide-react';
+import { Wallet, PlusCircle, Zap } from 'lucide-react';
 import { ModeToggle } from '@/components/mode-toggle';
 
 export function Home() {
   const navigate = useNavigate();
 
   const implementations = [
+    {
+      title: 'EV Charging Credits',
+      description: 'Private EV charging credit management system',
+      icon: <Zap className="w-10 h-10 text-amber-600" />,
+      path: '/ev-charging'
+    },
     {
       title: 'Wallet Widget',
       description: 'Connect and manage your digital wallet',
@@ -31,7 +37,7 @@ export function Home() {
           <ModeToggle />
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {implementations.map((item, index) => (
             <div 
               key={index}

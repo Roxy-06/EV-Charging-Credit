@@ -30,7 +30,8 @@ import {
   proofClient,
 } from "../../wallet-widget/utils/providersWrappers/proofClient";
 import { inMemoryPrivateStateProvider } from "../../wallet-widget/utils/customImplementations/in-memory-private-state-provider";
-import { CounterPrivateState } from "@eddalabs/counter-contract";
+// import { CounterPrivateState } from "@eddalabs/counter-contract";
+import { CounterPrivateState } from "../api/common-types";
 import {
   fromHex,
   toHex,
