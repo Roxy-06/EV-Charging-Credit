@@ -17,6 +17,7 @@
     "compile": "compact compile src/counter.compact src/managed/counter",
     "compile:voting": "compact compile src/voting.compact src/managed/voting",
     "build": "tsc",
+    "fund": "node dist/fund.js",
     "deploy": "node dist/deploy.js",
     "deploy:voting": "node dist/deploy-voting.js"
   },

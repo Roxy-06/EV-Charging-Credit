@@ -1,6 +1,8 @@
 {
-  "contractAddress": "1e68c52940d1820d3302b6b5a5badd08c70300d17d6ebd04ba468be433ae30b5",
+  "contractAddress": "b7802099703778e04f36b85d7691f5d8c1fe8265a29fe477065b3a98a24b5a76",
   "network": "undeployed",
-  "deployedAt": "2026-02-13T20:38:27.126Z",
-  "seed": "c5e5274a3a572015b37f6fc0fe5176d3dc8bcbb871d6eac7cd6e8c6eed5d206f"
+  "deployedAt": "2026-02-15T12:02:23.992Z",
+  "seed": "cd957f5b67a8d606d6141527a9e35ebe2bfa10c48320749171fe8f38e22e54f3",
+  "contractType": "ev-charging-credit",
+  "description": "Private EV Charging Credit System"
 }

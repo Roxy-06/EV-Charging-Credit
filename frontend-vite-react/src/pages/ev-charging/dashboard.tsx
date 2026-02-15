@@ -5,23 +5,31 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { ModeToggle } from '@/components/mode-toggle';
 import { Loading } from '@/components/loading';
 import { useEffect, useState } from 'react';
+import { useContractSubscription } from '@/modules/midnight/counter-sdk/hooks/use-contract-subscription';
+import { useWallet } from '@/modules/midnight/wallet-widget/hooks/useWallet';
+import { MidnightWallet } from '@/modules/midnight/wallet-widget/ui/midnightWallet';
 
 export function EvChargingDashboard() {
   const navigate = useNavigate();
-  const [appLoading, setAppLoading] = useState(true);
+  const [appLoading, setAppLoading] = useState(false);
   const [credits, setCredits] = useState(0);
   const [lastTransaction, setLastTransaction] = useState<string | null>(null);
+  const { status } = useWallet();
+  const { derivedState } = useContractSubscription();
 
   useEffect(() => {
-    // Simulate loading state
-    const timer = setTimeout(() => {
-      setAppLoading(false);
-      // Initialize with sample data
-      setCredits(500);
-      setLastTransaction('Added 500 credits on Feb 15, 2026');
-    }, 1500);
-    return () => clearTimeout(timer);
-  }, []);
+    const chainCredits = Number(derivedState?.round ?? 0n) * 10;
+    setCredits(chainCredits);
+    if (derivedState?.turns.increment) {
+      setLastTransaction(`Credit transaction in progress (${new Date().toLocaleString()})`);
+      return;
+    }
+    if (chainCredits > 0) {
+      setLastTransaction(`Last updated on-chain at ${new Date().toLocaleString()}`);
+    } else {
+      setLastTransaction(null);
+    }
+  }, [derivedState]);
 
   return (
     <div className="min-h-screen bg-background py-12 px-4 sm:px-6 lg:px-8">
@@ -45,7 +53,10 @@ export function EvChargingDashboard() {
               <p className="text-xl text-muted-foreground">Your EV charging credit overview</p>
             </div>
           </div>
-          <ModeToggle />
+          <div className="flex items-center gap-2">
+            <MidnightWallet />
+            <ModeToggle />
+          </div>
         </div>
 
         {/* Main Balance Card */}
@@ -72,7 +83,9 @@ export function EvChargingDashboard() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-2xl font-bold text-green-600">Connected</p>
+              <p className="text-2xl font-bold text-green-600">
+                {status?.status === 'connected' ? 'Connected' : 'Disconnected'}
+              </p>
               <p className="text-xs text-muted-foreground mt-2">Ready to use</p>
             </CardContent>
           </Card>

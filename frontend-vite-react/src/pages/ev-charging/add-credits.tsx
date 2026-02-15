@@ -1,32 +1,59 @@
 import { useNavigate } from '@tanstack/react-router';
-import { ArrowLeft, Zap, Plus, AlertCircle } from 'lucide-react';
+import { ArrowLeft, Plus, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ModeToggle } from '@/components/mode-toggle';
 import { FormEvent, useState } from 'react';
+import { MidnightWallet } from '@/modules/midnight/wallet-widget/ui/midnightWallet';
+import { useWallet } from '@/modules/midnight/wallet-widget/hooks/useWallet';
+import { useContractSubscription } from '@/modules/midnight/counter-sdk/hooks/use-contract-subscription';
 
 export function AddCredits() {
   const navigate = useNavigate();
   const [amount, setAmount] = useState<string>('100');
   const [isLoading, setIsLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const { status } = useWallet();
+  const { deployedContractAPI, derivedState } = useContractSubscription();
 
   const presets = [100, 250, 500, 1000];
   
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setError(null);
+    setSuccess(false);
+    if (status?.status !== 'connected') {
+      setError('Connect your wallet first.');
+      return;
+    }
+    if (!deployedContractAPI) {
+      setError('Contract is not connected yet. Please ensure your contract address is configured and retry.');
+      return;
+    }
+
+    const requestedKwh = Math.max(10, Number(amount) || 10);
+    const increments = Math.max(1, Math.floor(requestedKwh / 10));
+
     setIsLoading(true);
-    
-    // Simulate transaction
-    setTimeout(() => {
+
+    try {
+      for (let i = 0; i < increments; i += 1) {
+        await deployedContractAPI.increment();
+      }
       setIsLoading(false);
       setSuccess(true);
       setTimeout(() => {
         setSuccess(false);
         navigate({ to: '/ev-charging/dashboard' });
       }, 2000);
-    }, 2000);
+    } catch (txError) {
+      setIsLoading(false);
+      setError(txError instanceof Error ? txError.message : 'Failed to add credits.');
+    }
   };
+
+  const onChainCredits = Number(derivedState?.round ?? 0n) * 10;
 
   return (
     <div className="min-h-screen bg-background py-12 px-4 sm:px-6 lg:px-8">
@@ -46,9 +73,13 @@ export function AddCredits() {
                 Add Credits
               </h1>
               <p className="text-xl text-muted-foreground">Purchase EV charging credits</p>
+              <p className="text-sm text-muted-foreground mt-1">On-chain credits: {onChainCredits} kWh</p>
             </div>
           </div>
-          <ModeToggle />
+          <div className="flex items-center gap-2">
+            <MidnightWallet />
+            <ModeToggle />
+          </div>
         </div>
 
         <Card className="mb-8">
@@ -126,12 +157,18 @@ export function AddCredits() {
                 </div>
               </div>
 
+              {error && (
+                <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
+                  <p className="text-sm text-red-900 dark:text-red-100">{error}</p>
+                </div>
+              )}
+
               {/* Success Message */}
               {success && (
                 <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4 flex gap-3">
                   <div className="text-sm text-green-900 dark:text-green-100">
                     <p className="font-medium">✓ Credits added successfully!</p>
-                    <p>{amount} kWh has been added to your account.</p>
+                    <p>{Math.max(1, Math.floor((Number(amount) || 10) / 10)) * 10} kWh has been added on-chain.</p>
                   </div>
                 </div>
               )}
@@ -139,7 +176,7 @@ export function AddCredits() {
               {/* Submit Button */}
               <Button
                 type="submit"
-                disabled={isLoading || !amount || parseFloat(amount) < 10}
+                disabled={isLoading || !amount || parseFloat(amount) < 10 || status?.status !== 'connected'}
                 className="w-full h-12 text-base"
                 size="lg"
               >
